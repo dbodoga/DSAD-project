@@ -1,0 +1,29 @@
+import numpy as np
+import pandas as pd
+
+
+def acp(x):
+    n = x.shape[0]
+    x_standardizat = (x - np.mean(x, axis=0)) / np.std(x, axis=0)
+    matrice_corelatii = x_standardizat.T @ x_standardizat / n
+    valori_proprii, vectori_proprii = np.linalg.eig(matrice_corelatii)
+    ordine = np.flip(np.argsort(valori_proprii))
+    return x_standardizat, valori_proprii[ordine], vectori_proprii[:, ordine]
+
+
+def tabelare_varianta(valori_proprii):
+    procente = valori_proprii * 100 / sum(valori_proprii)
+    tabel = pd.DataFrame({
+        "Varianta": valori_proprii,
+        "Varianta cumulata": np.cumsum(valori_proprii),
+        "Procent varianta": procente,
+        "Procent cumulat": np.cumsum(procente)
+    }, index=["C" + str(i + 1) for i in range(len(valori_proprii))])
+    tabel.index.name = "Componenta"
+    return tabel
+
+
+def salvare_ndarray(x, nume_linii, nume_coloane, nume_fisier):
+    tabel = pd.DataFrame(x, index=nume_linii, columns=nume_coloane)
+    tabel.to_csv(nume_fisier)
+    return tabel
