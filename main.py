@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import linkage
 from sklearn.metrics import silhouette_samples, silhouette_score
-from functii import acp, tabelare_varianta, salvare_ndarray, calcul_partitie
+from functii import acp, tabelare_varianta, salvare_ndarray, calcul_partitie, test_bartlett
 from grafice import corelograma, plot_varianta, plot_scoruri, plot_ierarhie, plot_partitie
 
 tabel = pd.read_csv("data_in/wine.csv")
@@ -11,6 +11,13 @@ clase = tabel["class"]
 variabile = tabel.drop(columns="class")
 
 x = variabile.values
+
+statistica, grade_libertate, p = test_bartlett(x)
+pd.DataFrame({
+    "Statistica": [statistica],
+    "Grade de libertate": [grade_libertate],
+    "Valoare p": [p]
+}).to_csv("data_out/Test_Bartlett.csv", index=False)
 
 x_standardizat, valori_proprii, vectori_proprii = acp(x)
 t_varianta = tabelare_varianta(valori_proprii)

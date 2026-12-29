@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import fcluster
+from scipy.stats import chi2
 
 
 def acp(x):
@@ -37,3 +38,12 @@ def calcul_partitie(ierarhie, k=None):
         k = n - (np.argmax(diferente) + 1)
     partitie = fcluster(ierarhie, k, criterion="maxclust")
     return k, partitie
+
+
+def test_bartlett(x):
+    n, m = x.shape
+    corelatii = np.corrcoef(x, rowvar=False)
+    statistica = -(n - 1 - (2 * m + 5) / 6) * np.linalg.slogdet(corelatii)[1]
+    grade_libertate = m * (m - 1) // 2
+    p = chi2.sf(statistica, grade_libertate)
+    return statistica, grade_libertate, p
