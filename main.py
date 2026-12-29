@@ -3,7 +3,7 @@ import pandas as pd
 from scipy.cluster.hierarchy import linkage
 from sklearn.metrics import silhouette_samples, silhouette_score
 from functii import acp, tabelare_varianta, salvare_ndarray, calcul_partitie
-from grafice import corelograma, plot_varianta, plot_scoruri, plot_ierarhie
+from grafice import corelograma, plot_varianta, plot_scoruri, plot_ierarhie, plot_partitie
 
 tabel = pd.read_csv("data_in/wine.csv")
 
@@ -30,6 +30,7 @@ ierarhie = linkage(x_standardizat, method="complete")
 plot_ierarhie(ierarhie)
 
 k, partitie = calcul_partitie(ierarhie)
+plot_partitie(t_scoruri, partitie, "graphics/Partitie.png")
 scoruri_silhouette = silhouette_samples(x_standardizat, partitie)
 scor_silhouette = silhouette_score(x_standardizat, partitie)
 
@@ -45,6 +46,7 @@ pd.DataFrame({
 }).to_csv("data_out/Evaluare_clustering.csv", index=False)
 
 k3, partitie3 = calcul_partitie(ierarhie, 3)
+plot_partitie(t_scoruri, partitie3, "graphics/Partitie_3.png")
 scoruri_silhouette3 = silhouette_samples(x_standardizat, partitie3)
 scor_silhouette3 = silhouette_score(x_standardizat, partitie3)
 

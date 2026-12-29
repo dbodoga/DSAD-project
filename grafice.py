@@ -43,3 +43,12 @@ def plot_ierarhie(ierarhie):
     plt.tight_layout()
     plt.savefig("graphics/Dendrograma.png")
     plt.close()
+
+
+def plot_partitie(scoruri, partitie, nume_fisier):
+    plt.figure(figsize=(9, 6))
+    scatterplot(data=scoruri, x="C1", y="C2", hue=partitie, palette="deep")
+    plt.title("Grupurile pe primele doua componente")
+    plt.tight_layout()
+    plt.savefig(nume_fisier)
+    plt.close()
