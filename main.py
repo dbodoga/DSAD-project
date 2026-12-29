@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
+from scipy.cluster.hierarchy import linkage
 from functii import acp, tabelare_varianta, salvare_ndarray
-from grafice import corelograma, plot_varianta, plot_scoruri
+from grafice import corelograma, plot_varianta, plot_scoruri, plot_ierarhie
 
 tabel = pd.read_csv("data_in/wine.csv")
 
@@ -23,3 +24,6 @@ m = x.shape[1]
 corelatii = np.corrcoef(x, scoruri, rowvar=False)[:m, m:]
 t_corelatii = salvare_ndarray(corelatii, variabile.columns, t_varianta.index, "data_out/Corelatii.csv")
 corelograma(t_corelatii)
+
+ierarhie = linkage(x_standardizat, method="complete")
+plot_ierarhie(ierarhie)

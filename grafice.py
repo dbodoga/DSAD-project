@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import dendrogram
 from seaborn import heatmap, scatterplot
 
 
@@ -30,4 +31,15 @@ def plot_scoruri(scoruri, clase):
     plt.title("Scorurile pe primele doua componente")
     plt.tight_layout()
     plt.savefig("graphics/Scoruri.png")
+    plt.close()
+
+
+def plot_ierarhie(ierarhie):
+    plt.figure(figsize=(12, 6))
+    dendrogram(ierarhie, no_labels=True)
+    plt.title("Dendrograma vinurilor")
+    plt.xlabel("Probe de vin")
+    plt.ylabel("Distanta")
+    plt.tight_layout()
+    plt.savefig("graphics/Dendrograma.png")
     plt.close()
