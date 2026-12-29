@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from functii import acp, tabelare_varianta, salvare_ndarray
 
@@ -14,3 +15,7 @@ t_varianta.to_csv("data_out/Varianta.csv")
 
 scoruri = x_standardizat @ vectori_proprii
 salvare_ndarray(scoruri, tabel.index, t_varianta.index, "data_out/Scoruri.csv")
+
+m = x.shape[1]
+corelatii = np.corrcoef(x, scoruri, rowvar=False)[:m, m:]
+salvare_ndarray(corelatii, variabile.columns, t_varianta.index, "data_out/Corelatii.csv")
