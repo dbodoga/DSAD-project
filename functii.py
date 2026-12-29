@@ -30,9 +30,10 @@ def salvare_ndarray(x, nume_linii, nume_coloane, nume_fisier):
     return tabel
 
 
-def calcul_partitie(ierarhie):
-    diferente = np.diff(ierarhie[:, 2])
-    n = len(ierarhie) + 1
-    k = n - (np.argmax(diferente) + 1)
+def calcul_partitie(ierarhie, k=None):
+    if k is None:
+        diferente = np.diff(ierarhie[:, 2])
+        n = len(ierarhie) + 1
+        k = n - (np.argmax(diferente) + 1)
     partitie = fcluster(ierarhie, k, criterion="maxclust")
     return k, partitie

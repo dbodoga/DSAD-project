@@ -43,3 +43,18 @@ pd.DataFrame({
     "Numar clustere": [k],
     "Scor silhouette": [scor_silhouette]
 }).to_csv("data_out/Evaluare_clustering.csv", index=False)
+
+k3, partitie3 = calcul_partitie(ierarhie, 3)
+scoruri_silhouette3 = silhouette_samples(x_standardizat, partitie3)
+scor_silhouette3 = silhouette_score(x_standardizat, partitie3)
+
+pd.DataFrame({
+    "Clasa": clase,
+    "Cluster": partitie3,
+    "Scor silhouette": scoruri_silhouette3
+}).to_csv("data_out/Partitie_3.csv", index_label="Proba")
+
+pd.DataFrame({
+    "Numar clustere": [k3],
+    "Scor silhouette": [scor_silhouette3]
+}).to_csv("data_out/Evaluare_3.csv", index=False)
