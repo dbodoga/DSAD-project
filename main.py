@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 from functii import acp, tabelare_varianta, salvare_ndarray
-from grafice import corelograma, plot_varianta
+from grafice import corelograma, plot_varianta, plot_scoruri
 
 tabel = pd.read_csv("data_in/wine.csv")
 
@@ -16,7 +16,8 @@ t_varianta.to_csv("data_out/Varianta.csv")
 plot_varianta(valori_proprii)
 
 scoruri = x_standardizat @ vectori_proprii
-salvare_ndarray(scoruri, tabel.index, t_varianta.index, "data_out/Scoruri.csv")
+t_scoruri = salvare_ndarray(scoruri, tabel.index, t_varianta.index, "data_out/Scoruri.csv")
+plot_scoruri(t_scoruri, clase)
 
 m = x.shape[1]
 corelatii = np.corrcoef(x, scoruri, rowvar=False)[:m, m:]

@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from seaborn import heatmap
+from seaborn import heatmap, scatterplot
 
 
 def plot_varianta(valori_proprii):
@@ -21,4 +21,13 @@ def corelograma(tabel):
     plt.title("Corelatii intre variabile si componente")
     plt.tight_layout()
     plt.savefig("graphics/Corelatii.png")
+    plt.close()
+
+
+def plot_scoruri(scoruri, clase):
+    plt.figure(figsize=(9, 6))
+    scatterplot(data=scoruri, x="C1", y="C2", hue=clase)
+    plt.title("Scorurile pe primele doua componente")
+    plt.tight_layout()
+    plt.savefig("graphics/Scoruri.png")
     plt.close()
