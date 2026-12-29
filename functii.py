@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from scipy.cluster.hierarchy import fcluster
 
 
 def acp(x):
@@ -27,3 +28,11 @@ def salvare_ndarray(x, nume_linii, nume_coloane, nume_fisier):
     tabel = pd.DataFrame(x, index=nume_linii, columns=nume_coloane)
     tabel.to_csv(nume_fisier)
     return tabel
+
+
+def calcul_partitie(ierarhie):
+    diferente = np.diff(ierarhie[:, 2])
+    n = len(ierarhie) + 1
+    k = n - (np.argmax(diferente) + 1)
+    partitie = fcluster(ierarhie, k, criterion="maxclust")
+    return k, partitie
