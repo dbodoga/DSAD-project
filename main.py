@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import linkage
+from scipy.stats import chi2_contingency
 from sklearn.metrics import silhouette_samples, silhouette_score
 from functii import acp, tabelare_varianta, salvare_ndarray, calcul_partitie, test_bartlett
 from grafice import corelograma, plot_varianta, plot_scoruri, plot_ierarhie, plot_partitie
@@ -67,3 +68,14 @@ pd.DataFrame({
     "Numar clustere": [k3],
     "Scor silhouette": [scor_silhouette3]
 }).to_csv("data_out/Evaluare_3.csv", index=False)
+
+tabel_clase = pd.crosstab(clase, partitie3, rownames=["Clasa"], colnames=["Cluster"])
+tabel_clase.to_csv("data_out/Clase_Clustere.csv")
+
+statistica_chi2, p_chi2, grade_libertate_chi2, frecvente_asteptate = chi2_contingency(tabel_clase)
+pd.DataFrame({
+    "Statistica": [statistica_chi2],
+    "Grade de libertate": [grade_libertate_chi2],
+    "Valoare p": [p_chi2],
+    "Frecventa asteptata minima": [frecvente_asteptate.min()]
+}).to_csv("data_out/Test_Chi2.csv", index=False)
