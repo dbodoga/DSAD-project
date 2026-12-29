@@ -2,6 +2,19 @@ import matplotlib.pyplot as plt
 from seaborn import heatmap
 
 
+def plot_varianta(valori_proprii):
+    componente = range(1, len(valori_proprii) + 1)
+    plt.figure(figsize=(9, 6))
+    plt.plot(componente, valori_proprii, marker="o")
+    plt.xticks(componente)
+    plt.xlabel("Componenta")
+    plt.ylabel("Varianta")
+    plt.title("Varianta componentelor principale")
+    plt.tight_layout()
+    plt.savefig("graphics/Varianta.png")
+    plt.close()
+
+
 def corelograma(tabel):
     plt.figure(figsize=(14, 8))
     heatmap(tabel, vmin=-1, vmax=1, cmap="RdYlBu", annot=True, fmt=".2f")

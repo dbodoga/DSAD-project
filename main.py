@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 from functii import acp, tabelare_varianta, salvare_ndarray
-from grafice import corelograma
+from grafice import corelograma, plot_varianta
 
 tabel = pd.read_csv("data_in/wine.csv")
 
@@ -13,6 +13,7 @@ x = variabile.values
 x_standardizat, valori_proprii, vectori_proprii = acp(x)
 t_varianta = tabelare_varianta(valori_proprii)
 t_varianta.to_csv("data_out/Varianta.csv")
+plot_varianta(valori_proprii)
 
 scoruri = x_standardizat @ vectori_proprii
 salvare_ndarray(scoruri, tabel.index, t_varianta.index, "data_out/Scoruri.csv")
